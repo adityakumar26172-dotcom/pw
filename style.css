@@ -1,0 +1,847 @@
+/* =========================================
+   PW LECTURES SORTED
+   CLEAN + MODERN DESIGN
+========================================= */
+
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99, 102, 241, 0.07),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(14, 165, 233, 0.07),
+            transparent 30%
+        ),
+        #f7f8fc;
+
+    color: #172033;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 70px 20px 65px;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #1e293b 55%,
+            #312e81
+        );
+
+    overflow: hidden;
+}
+
+
+/* Decorative background */
+
+header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    top: -170px;
+    left: -100px;
+
+    animation: floatCircle 8s ease-in-out infinite;
+}
+
+
+header::after {
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    background: rgba(99, 102, 241, 0.12);
+
+    bottom: -270px;
+    right: -120px;
+
+    animation: floatCircle 10s ease-in-out infinite reverse;
+}
+
+
+header h1 {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: clamp(34px, 6vw, 60px);
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    margin: 0 0 14px;
+
+    animation: fadeDown 0.8s ease;
+}
+
+
+header p {
+    position: relative;
+
+    z-index: 2;
+
+    margin: 0 auto;
+
+    max-width: 650px;
+
+    color: #cbd5e1;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    animation: fadeUp 0.9s ease;
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-section {
+    position: relative;
+
+    z-index: 10;
+
+    width: min(90%, 850px);
+
+    margin: -30px auto 55px;
+}
+
+
+#searchInput {
+    width: 100%;
+
+    height: 62px;
+
+    padding: 0 25px 0 55px;
+
+    border: 1px solid rgba(15, 23, 42, 0.08);
+
+    border-radius: 18px;
+
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    backdrop-filter: blur(15px);
+
+    color: #172033;
+
+    font-size: 16px;
+
+    box-shadow:
+        0 15px 40px rgba(15, 23, 42, 0.12);
+
+    transition:
+        0.3s ease;
+}
+
+
+#searchInput::placeholder {
+    color: #94a3b8;
+}
+
+
+#searchInput:focus {
+    border-color: #6366f1;
+
+    box-shadow:
+        0 18px 45px rgba(99, 102, 241, 0.18);
+
+    transform: translateY(-2px);
+}
+
+
+.search-section::before {
+    content: "⌕";
+
+    position: absolute;
+
+    left: 21px;
+    top: 12px;
+
+    font-size: 28px;
+
+    color: #64748b;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+    flex: 1;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   SUBJECTS
+========================================= */
+
+.subjects {
+    width: min(90%, 1150px);
+
+    margin: 0 auto 90px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 28px;
+}
+
+
+.subject-card {
+    position: relative;
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.88);
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    border-radius: 24px;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 35px rgba(15, 23, 42, 0.07);
+
+    backdrop-filter: blur(12px);
+
+    transition:
+        transform 0.4s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+.subject-card:hover {
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 25px 55px rgba(15, 23, 42, 0.13);
+
+    border-color: rgba(99, 102, 241, 0.2);
+}
+
+
+.subject-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -130%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.6),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.7s ease;
+}
+
+
+.subject-card:hover::before {
+    left: 140%;
+}
+
+
+.subject-icon {
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 24px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 25px;
+
+    font-size: 43px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0e7ff
+        );
+
+    transition:
+        transform 0.4s ease;
+}
+
+
+.subject-card:hover .subject-icon {
+    transform:
+        scale(1.08)
+        rotate(-4deg);
+}
+
+
+.subject-card h2 {
+    margin: 0 0 9px;
+
+    font-size: 26px;
+
+    color: #172033;
+}
+
+
+.subject-card p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 15px;
+}
+
+
+.physics {
+    border-top: 4px solid #6366f1;
+}
+
+
+.chemistry {
+    border-top: 4px solid #0ea5e9;
+}
+
+
+.mathematics {
+    border-top: 4px solid #8b5cf6;
+}
+
+
+/* =========================================
+   TOPICS PAGE
+========================================= */
+
+.topics-page {
+    display: none;
+
+    flex: 1;
+
+    width: min(90%, 950px);
+
+    margin: 10px auto 90px;
+
+    animation: pageAppear 0.4s ease;
+}
+
+
+.topics-page h2 {
+    margin: 30px 0 35px;
+
+    text-align: center;
+
+    font-size: clamp(28px, 5vw, 38px);
+
+    color: #172033;
+
+    letter-spacing: -1px;
+}
+
+
+.back-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #172033;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+
+.back-button:hover {
+    background: #312e81;
+
+    transform: translateX(-4px);
+
+    box-shadow:
+        0 8px 20px rgba(49, 46, 129, 0.2);
+}
+
+
+/* =========================================
+   TOPIC CARDS
+========================================= */
+
+.topic-card {
+    width: 100%;
+
+    min-height: 72px;
+
+    margin-bottom: 14px;
+
+    padding: 17px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: rgba(255,255,255,0.94);
+
+    border: 1px solid #edf0f5;
+
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 18px rgba(15,23,42,0.045);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+.topic-card:hover {
+    transform: translateX(7px);
+
+    border-color: rgba(99,102,241,0.2);
+
+    box-shadow:
+        0 12px 30px rgba(15,23,42,0.09);
+}
+
+
+.topic-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+}
+
+
+.topic-left h3 {
+    margin: 0;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: #263248;
+
+    word-break: break-word;
+}
+
+
+.topic-number {
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #e0e7ff
+        );
+
+    color: #4f46e5;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+.topic-card > span {
+    color: #6366f1;
+
+    font-size: 22px;
+
+    transition: transform 0.3s ease;
+}
+
+
+.topic-card:hover > span {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   SEARCH RESULTS
+========================================= */
+
+.search-results {
+    display: none;
+
+    flex: 1;
+
+    width: min(90%, 950px);
+
+    margin: 20px auto 90px;
+
+    animation: pageAppear 0.4s ease;
+}
+
+
+.search-results h2 {
+    margin: 0 0 25px;
+
+    font-size: 30px;
+
+    color: #172033;
+}
+
+
+.search-results small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+.no-result {
+    padding: 50px 20px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    box-shadow:
+        0 8px 25px rgba(15,23,42,0.06);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    width: 100%;
+
+    margin-top: auto;
+
+    padding: 42px 20px 35px;
+
+    background: #0f172a;
+
+    color: #cbd5e1;
+
+    text-align: center;
+}
+
+
+footer h3 {
+    margin: 0;
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+.footer-line {
+    width: 65px;
+
+    height: 3px;
+
+    margin: 17px auto;
+
+    border-radius: 20px;
+
+    background: #6366f1;
+}
+
+
+footer p {
+    margin: 6px 0;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes pageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+@keyframes floatCircle {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(25px, 20px);
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 800px) {
+
+    header {
+        padding: 55px 20px 60px;
+    }
+
+
+    .subjects {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+
+    .subject-card {
+        padding: 32px 25px;
+    }
+
+
+    .subject-icon {
+        width: 75px;
+        height: 75px;
+
+        font-size: 35px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 34px;
+
+        letter-spacing: -1px;
+    }
+
+
+    header p {
+        font-size: 14px;
+    }
+
+
+    .search-section {
+        margin-top: -25px;
+    }
+
+
+    #searchInput {
+        height: 56px;
+
+        border-radius: 15px;
+
+        font-size: 15px;
+    }
+
+
+    .topic-card {
+        min-height: 65px;
+
+        padding: 13px 14px;
+    }
+
+
+    .topic-left {
+        gap: 11px;
+    }
+
+
+    .topic-left h3 {
+        font-size: 14px;
+    }
+
+
+    .topic-number {
+        width: 34px;
+        height: 34px;
+
+        border-radius: 9px;
+    }
+
+
+    .topics-page h2 {
+        margin-bottom: 25px;
+    }
+
+
+    .back-button {
+        padding: 10px 15px;
+    }
+
+
+    footer {
+        padding: 35px 15px 30px;
+    }
+
+}

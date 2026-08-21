@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PW Lectures Sorted</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>PW Lectures (Sorted)</h1>
+        <p>Organised version of Physics, Chemistry and Maths Lectures</p>
+    </header>
+
+
+    <!-- Search -->
+    <section class="search-section">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search topics..."
+            onkeyup="searchTopics()"
+        >
+    </section>
+
+
+    <!-- Main Subjects -->
+    <main id="mainPage">
+
+        <div class="subjects">
+
+            <div class="subject-card physics" onclick="openSubject('physics')">
+                <div class="subject-icon">⚛️</div>
+                <h2>Physics</h2>
+                <p>View Physics topics</p>
+            </div>
+
+
+            <div class="subject-card chemistry" onclick="openSubject('chemistry')">
+                <div class="subject-icon">🧪</div>
+                <h2>Chemistry</h2>
+                <p>View Chemistry topics</p>
+            </div>
+
+
+            <div class="subject-card mathematics" onclick="openSubject('mathematics')">
+                <div class="subject-icon">∑</div>
+                <h2>Mathematics</h2>
+                <p>View Mathematics topics</p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Topics Page -->
+    <section id="topicsPage" class="topics-page">
+
+        <button class="back-button" onclick="goBack()">
+            ← Back
+        </button>
+
+        <h2 id="subjectTitle"></h2>
+
+        <div id="topicsContainer"></div>
+
+    </section>
+
+
+    <!-- Search Results -->
+    <section id="searchResults" class="search-results">
+
+        <h2>Search Results</h2>
+
+        <div id="resultsContainer"></div>
+
+    </section>
+    <footer>
+
+    <h3>PW Lectures Sorted</h3>
+
+    <div class="footer-line"></div>
+
+    <p>
+        Organize your lectures. Study smarter.
+    </p>
+
+    <p>
+        © 2026 PW Lectures Sorted
+    </p>
+
+</footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
